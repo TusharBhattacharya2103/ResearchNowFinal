@@ -1,71 +1,139 @@
-# 📚 ResearchNow
+# � ResearchNow
 
-**ResearchNow** is a full-stack academic collaboration platform that connects professors and students for research-based opportunities. Built with the **MERN stack**, the platform simplifies how research roles are posted, discovered, and managed, while promoting direct communication and visibility into ongoing projects.
-
----
-
-## 🚀 Features
-
-- 👨‍🏫 Professors can post detailed research opportunities
-- 🧑‍🎓 Students can apply to roles that match their skills and interests
-- 💬 Real-time chat (via **Socket.io**) activates upon application acceptance
-- 📂 Dashboards for professors and students to track posts, applications, and collaborations
-- 🧪 **Ongoing Projects Showcase** to inspire and motivate students
-- 🔍 Search and filter research opportunities by skills, field, or duration
-- 📱 Fully responsive and smooth UI powered by **GSAP**
+**ResearchNow** — a modern, full-stack platform that connects professors and students for research collaboration, role postings, and real-time communication.
 
 ---
 
-## 🧰 Tech Stack
+## ✨ Highlights
 
-| Frontend        | Backend           | Database       | Real-Time | Animations/UX     | 
-|----------------|-------------------|-----------------|-----------|-------------------|
-| React.js       | Node.js, Express  | MongoDB Atlas  | Socket.io | GSAP              | 
-
----
-
-## 🔐 Functional Overview
-
-- **Authentication**: Role-based login for Professors and Students
-- **Profile Management**: Display research interests or areas of expertise
-- **Posting & Applying**: Professors create posts, students filter and apply
-- **Real-Time Chat**: Enabled only after professor accepts the application
-- **Dashboards**: Personalized space to manage applications and posts
-- **Inspiration Hub**: Browse existing research under Ongoing Projects
-- **Security**: Encrypted communication & HTTPS access
-- **Scalability & Performance**: Designed to handle large user loads
+- Role-based dashboards for **Professors** and **Students**
+- Create/search research projects and manage applications
+- Real-time chat powered by **Socket.io** (available after application acceptance)
+- Clean, responsive UI built with **React** and smooth animations using **GSAP**
+- Backend APIs with **Express** + **MongoDB Atlas**
 
 ---
 
-## 📦 Installation
+## 🏗️ Tech stack
+
+| Frontend | Backend | Database | Real-time | Build tools |
+|---|---|---:|---|---|
+| React + Vite | Node.js + Express | MongoDB Atlas | Socket.io | Vite, npm |
+
+---
+
+## 📁 Project structure (top-level)
+
+- `researchnow_frontend/` — React app (Vite)
+- `researchnow_backend/` — Express API server
+  - `Routes/` — API route modules (`/api/auth`, `/api/projects`, `/api/chat`, etc.)
+  - `Models/` — Mongoose schemas
+  - `Controller/` — Request handlers
+
+---
+
+## ⚙️ Quick start (local development)
+
+Prerequisites:
+- Node.js (16+ recommended)
+- npm
+- A MongoDB Atlas connection string (or local MongoDB)
+
+Steps:
+
+1. Clone the repo
 
 ```bash
-# Clone the repository
-git clone https://github.com/Ritaja21/researchnow.git
+git clone https://github.com/TusharBhattacharya2103/ResearchNowFinal.git
 cd researchnow
+```
 
-# Backend setup
-cd backend
+2. Backend
+
+```bash
+cd researchnow_backend
 npm install
+# create a .env file (see template below)
 npm start
+```
 
-# Frontend setup
-cd ../frontend
+3. Frontend
+
+```bash
+cd ../researchnow_frontend
 npm install
 npm run dev
 ```
-## 👥 Team
 
-- **TUSHAR BHATTACHARYA** – UI Integration, Project Setup  
-- **TEESHA DEBNATH** – Frontend Development, GSAP Animations  
-- **RITAJA TARAFDER** – Backend Integration, Real-Time Chat, MongoDB  
+Open the frontend in your browser (Vite usually serves at `http://localhost:5173`) and ensure the backend is running (default backend port: `8000`).
+
+> Tip: Use two terminal windows/tabs: one for backend and one for frontend.
 
 ---
 
-## 📬 Contact
+## 🔐 Environment variables (.env template)
 
-### 👤 RITAJA TARAFDER  
-📧 **Email**: tonnitarafder2004@gmail.com 
-🔗 **LinkedIn**: [linkedin.com/in/ritaja](https://www.linkedin.com/in/ritaja-tarafder-8b8a8b30b)
+Create a `.env` file in `researchnow_backend/` with the following values:
 
-Feel free to contact!
+```
+MONGO_URL=your_mongodb_connection_string
+DB_NAME=Researchnow
+JWT_SECRET=your_jwt_secret
+PORT=8000
+```
+
+> Important: Never commit real credentials to version control.
+
+---
+
+## 🧭 API (overview)
+
+Main API prefixes (see `researchnow_backend/Routes/`):
+
+- `POST /api/auth/register` — Sign up
+- `POST /api/auth/login` — Login
+- `GET /api/dashboard` — User dashboard data
+- `POST /api/projects` — Create projects (professor)
+- `GET /api/projects` — List/search projects
+- `POST /api/chat` — Start/append to chat
+- `GET /api/professors/:id` — Professor profile
+- `GET /api/students/:id` — Student profile
+
+(Refer to route files for full details and request shapes.)
+
+---
+
+## 🛠 Development notes
+
+- Frontend uses relative API paths (`/api/...`) — during development, ensure frontend and backend are accessible from the same origin or configure a proxy in Vite.
+- The real-time chat uses WebSockets (Socket.io); make sure the backend is reachable and allowed by CORS.
+- Build the frontend for production with `npm run build` from `researchnow_frontend` and serve it from any static server (or integrate with the backend).
+
+---
+
+## ✅ Contributing
+
+Contributions are welcome! Suggested workflow:
+
+1. Fork the repo
+2. Create a feature branch: `git checkout -b feat/your-feature`
+3. Make changes, add tests where relevant
+4. Open a PR with a clear description
+
+Please follow consistent code styling and add brief documentation for new endpoints or UI flows.
+
+---
+
+## 📬 Contact & credits
+
+For questions, reach out to: `tusharbhattacharya2022@gmail.com`.
+
+---
+
+## 📜 License
+
+This repository does not include a license file. If you intend to make this project open-source, consider adding an `MIT` or other appropriate license (create a `LICENSE` file).
+
+---
+
+> Built with ❤️ for academic collaboration. If you'd like, I can also add a `CONTRIBUTING.md`, code of conduct, or a `LICENSE` file.
